@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-04T19:00:39.696Z",
+  "generatedAt": "2026-12-16T00:46:45.506Z",
   "collections": [
     {
       "name": "users",
@@ -55,7 +55,7 @@
       "name": "leads",
       "type": "base",
       "apiRules": {
-        "list": "@request.auth.id != ''",
+        "list": "@request.auth.role = 'admin' || @request.auth.role = 'vendedor'",
         "view": "@request.auth.id != ''",
         "create": "",
         "update": "@request.auth.id != ''",

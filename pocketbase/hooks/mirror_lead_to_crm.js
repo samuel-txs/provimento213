@@ -4,8 +4,7 @@ onRecordAfterCreateSuccess((e) => {
       $os.getenv('CRM_DESTINO_URL') ||
       'https://site-institucional-tiexpress-copy-e3bff.shrd00.internal.goskip.dev/backend/v1/leads/create'
 
-    const apiKey =
-      $os.getenv('CRM_API_KEY') || 'txs_lead_live_8f3d9b4c6e1a72054b3e89a1c62f4e0b7a95d13e'
+    const apiKey = $os.getenv('CRM_API_KEY') || $secrets.get('CRM_MIRROR_API_KEY')
 
     const email = e.record.getString('email')
     if (!email) {
